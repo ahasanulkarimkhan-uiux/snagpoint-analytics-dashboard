@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1360">
+<title>Snagpoint | Product Analytics Dashboard</title>
+<meta name="description" content="Where do new users get stuck? Snagpoint is a product analytics dashboard by Ahasanul Karim Khan.">
+<meta property="og:title" content="Snagpoint | Product Analytics Dashboard">
+<meta property="og:description" content="Where do new users get stuck?">
+<meta property="og:image" content="https://ahasanulkarimkhan-uiux.github.io/snagpoint-analytics-dashboard/assets/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141519'/%3E%3Cpath d='M9 22V14M16 22V9M23 22v-5' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/menu.css">
+<style>
+:root{--font:"Reddit Sans",system-ui,sans-serif;--ink:#14171c;--muted:#535a66;--bg:#ffffff;--panel:#fff;--line:#e2e4e9;--fill:#f1f2f5;--accent:#c4122f;--focus:#14171c;--soft:#e9ebef;--quiet:#b6bcc6;--m-w:180px;--m-bg:#fafbfc;--m-on:var(--ink);--lp-edge:var(--line);--lp-btn:var(--accent);--lp-pad:16px 20px 18px;--lp-side:320px}
+.app{height:100vh;min-height:760px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:54px 52px minmax(0,1fr)}
+.rail{grid-row:1/4;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:11px}
+.rail .mark{margin-bottom:14px}
+.rail button{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;color:var(--muted)}
+.rail button[aria-current]{background:var(--ink);color:#fff}
+.rail svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;align-items:center;gap:26px;padding:0 20px;border-bottom:1px solid var(--line);min-width:0}
+header h1{font-size:19px;font-weight:700;white-space:nowrap}
+header h1 span{font-weight:500;color:var(--muted)}
+nav{display:flex;gap:2px}
+nav a,nav button{padding:5px 12px;border-radius:7px;color:var(--muted);white-space:nowrap}
+nav [aria-current]{background:var(--fill);color:var(--ink);font-weight:600}
+.filters{display:flex;align-items:center;gap:8px;padding:0 20px;border-bottom:1px solid var(--line);min-width:0;background:#fafbfc}
+.scope{color:var(--muted)}.scope b{color:var(--ink);font-weight:600}
+.filters .save{margin-left:auto;background:var(--ink);color:#fff;border-radius:7px;padding:6px 14px;font-weight:600;white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 356px;min-height:0}
+.col{display:flex;flex-direction:column;min-height:0;min-width:0}
+.col+.col{border-left:1px solid var(--line)}
+.block{padding:13px 18px;min-height:0;display:flex;flex-direction:column}
+.block+.block{border-top:1px solid var(--line)}
+h2{font-size:15px}
+.note{font-size:12px;color:var(--muted)}
+.rate{display:flex;align-items:flex-end;gap:14px;margin:4px 0 2px}
+.rate strong{font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.rate div{font-size:12px;color:var(--muted);line-height:1.4}.rate div b{color:var(--ink)}
+.key{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--accent);margin-right:6px}
+.key.g{background:var(--quiet)}
+.trend{flex:1.25}
+.browsers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+.browsers div{font-size:12px}.browsers span{color:var(--muted);display:block}.browsers b{font-size:15px}
+.browsers i{display:block;height:4px;border-radius:2px;background:var(--quiet);margin-top:3px}
+.browsers .bad i{background:var(--accent)}
+.ret table{margin-top:8px;table-layout:fixed}
+.ret th,.ret td{font-size:12px;padding:1.5px;text-align:center;line-height:18px}
+.ret th:first-child,.ret td:first-child{text-align:left;width:56px}
+.ret th:nth-child(2),.ret td:nth-child(2){width:46px;text-align:right;padding-right:10px;color:var(--muted)}
+.ret td span{display:block;border-radius:4px}
+.why ul{list-style:none;margin-top:6px}
+.why li button{display:grid;grid-template-columns:minmax(0,1fr) 44px 34px;gap:2px 8px;width:100%;padding:4px 0;font-size:12.5px}
+.why li button span:nth-child(2),.why li button span:nth-child(3){text-align:right}
+.why li button span:nth-child(3){color:var(--muted)}
+.why li i{grid-column:1/4;height:5px;border-radius:3px;background:var(--fill);position:relative}
+.why li i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:3px;background:var(--quiet)}
+.why li button[aria-pressed="true"]{font-weight:700}
+.why li button[aria-pressed="true"] i::after{background:var(--accent)}
+.reach{flex:1}
+.reach .chart{margin-top:8px}
+.acct{cursor:pointer}
+.funnel .step{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:2px 10px;width:100%;padding:5px 10px;border-radius:8px;align-items:baseline}
+.funnel button.step:hover{background:var(--fill)}
+.funnel .step .n{font-weight:700;font-size:15px;text-align:right}
+.funnel .step i{grid-column:1/3;height:12px;background:var(--fill);border-radius:3px;position:relative}
+.funnel .step i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--quiet);border-radius:3px}
+.funnel .drop{font-size:12px;color:var(--muted);grid-column:1/3;line-height:1.35}
+.funnel .leak{background:var(--soft)}
+.funnel .leak i{background:#fff}
+.funnel .leak i::before{background:var(--accent)}
+.funnel .leak .drop{color:var(--ink);font-weight:600}
+.funnel [aria-expanded="true"]{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.funnel ol{list-style:none;margin:6px -10px 0;display:flex;flex-direction:column;gap:2px}
+.card{flex:1;gap:16px}.card .actions,.open .actions{margin-top:auto}
+.card h3{font-size:19px;font-weight:700}
+.path{display:grid;grid-template-columns:repeat(4,1fr);margin:6px 0;font-size:12px;text-align:center;position:relative}
+.path::before{content:"";position:absolute;left:12%;right:12%;top:8px;height:2px;background:var(--line)}
+.path div{color:var(--muted);position:relative}
+.path b{display:grid;place-items:center;width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:var(--muted);color:#fff;font-size:12px;line-height:1}
+.path .now{color:var(--ink);font-weight:700}.path .now b{background:var(--accent)}
+.path .todo b{background:#fff;border:2px solid var(--quiet)}
+.actions{display:flex;gap:8px}
+.btn{border-radius:8px;padding:8px 14px;font-weight:600;text-align:center;white-space:nowrap}
+.btn.main{background:var(--accent);color:#fff;flex:1}
+.btn.alt{background:var(--fill)}
+.open{display:none;flex:1;gap:12px}
+.open table{margin-top:4px}
+.open td{padding:5px 0;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.35}
+.open td.num{font-weight:700;padding-left:8px;white-space:nowrap}
+.open td small{display:block;font-size:12px;color:var(--muted)}
+.is-open .card{display:none}.is-open .open{display:flex}
+.pass{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px 22px;align-items:center}.pass b{font-size:13px}.pass div{display:flex;align-items:center;gap:10px}.pass i{height:18px;border-radius:4px;background:var(--quiet)}.pass i.s{background:var(--accent)}
+@media (min-width:1181px) and (max-height:860px){
+ .funnel .step{padding:3px 10px}.funnel .step i{height:9px}
+ .block{padding:10px 16px}
+ .why li button{padding:3px 0}
+ .ret th,.ret td{line-height:16px;padding:1px}
+ .rate strong{font-size:34px}
+ .open td{padding:3px 0}
+ .card h3{font-size:16px}
+}
+@media (max-width:1180px){
+ .app{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+ .rail{display:none}
+ header{flex-wrap:wrap;padding:10px 16px}
+ .filters{flex-wrap:wrap;padding:8px 16px}
+ main{grid-template-columns:minmax(0,1fr)}
+ .col+.col{border-left:0;border-top:1px solid var(--line)}
+ .trend .chart{flex:none;height:220px}.reach .chart{flex:none;height:300px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<header>
+  <div class="logo" style="display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#c4122f"/><path d="M3 18C9 18 11 17 13.500 13.500C16 9 21 10 20 14.500C19 19 13 17 14.500 13.500C16 17 19 18 27 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>Snagpoint</div>
+  <h1 id="t"></h1><p class="note" style="margin-left:auto;font-size:13px">Workspace: Northline · 21 Dec 2026</p>
+</header>
+<div class="filters">
+  <p class="scope"><b>Signup to first query</b>, by browser. Last 30 days, compared with the 30 before.</p>
+  <button class="save">Save report</button>
+</div>
+<main>
+  <div class="col">
+    <section class="block trend">
+      <h2>Activation rate</h2>
+      <div class="rate"><strong>41.8%</strong><div><b><span class="key"></span>2.1 pt down</b> on the previous 30 days<br>Goal 46%, 91% of the way</div></div>
+      <div class="chart" id="trend" data-label="Activation rate per day, last 30 days"></div>
+      <div class="browsers">
+        <div><span>Chrome</span><b>46.2%</b><i style="width:92%"></i></div>
+        <div><span>Firefox</span><b>44.0%</b><i style="width:88%"></i></div>
+        <div><span>Edge</span><b>43.1%</b><i style="width:86%"></i></div>
+        <div class="bad"><span>Safari</span><b>27.4%</b><i style="width:55%"></i></div>
+      </div>
+    </section>
+    <section class="block ret">
+      <h2>Weekly retention by signup week</h2>
+      <table id="ret"><thead></thead><tbody></tbody></table>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="block why">
+      <h2>What explains the 2.1 pt fall</h2>
+      <span class="note">Points of change, ranked. Click one to see where it hurts.</span>
+      <ul id="why"></ul>
+    </section>
+    <section class="block reach">
+      <h2>Who to reach first</h2>
+      <span class="note">312 accounts stuck · $38.2k a month at risk</span>
+      <div class="chart" id="map" data-label="Stuck accounts by monthly revenue and days stuck"></div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="block funnel">
+      <h2>Where they stop, last 7 days</h2>
+      <span class="note">Median 11 min 40 s from account to first query</span>
+      <ol id="funnel"></ol>
+    </section>
+    <section class="block card" id="card" aria-live="polite">
+      <div>
+        <h3 id="aName">fjord-hq</h3>
+        <span class="note" id="aMeta"></span>
+      </div>
+      <div class="path" id="path"></div>
+      <p id="aWhy">Stripe sync failed 6 times: the key lacks read access.</p>
+      <div class="actions"><button class="btn main" id="aMain">Email the fix to Mia Berg</button><button class="btn alt" id="aAssign">Assign</button></div>
+    </section>
+    <section class="block open">
+      <div>
+        <h2>Account creation, opened</h2>
+        <span class="note">4,618 of 12,480 visitors left here</span>
+        <table>
+          <tr><td>Closed the new sign-in screen<small>Safari 19 blocks its pop-up window</small></td><td class="num">1,240</td></tr>
+          <tr><td>Left without choosing a method<small>Median 18 s on the page</small></td><td class="num">1,235</td></tr>
+          <tr><td>Stopped at the password rules<small>3 failed tries on average</small></td><td class="num">1,215</td></tr>
+          <tr><td>Email already registered<small>No link to sign in from the error</small></td><td class="num">928</td></tr>
+        </table>
+      </div>
+      <p class="note" id="offNote" aria-live="polite"></p>
+      <div class="actions"><button class="btn main" id="off">Turn off v4.20 sign-in for Safari</button></div>
+    </section>
+  </div>
+</main>
+</div>
+<script src="shared/base.js"></script><script src="shared/menu.js"></script>
+<script>
+const days=[43,43,44,44,43,43,45,45,45,44,44,43,44,45,45,44,44,43,42,43,44,44,43,41,42,37,36,34,35,37];
+const steps=[['Visited signup',12480],['Created account',7862],['Verified email',6739],['Connected a data source',4368],['Ran first query',3120]];
+const why=[['Safari 19 · new sign-in screen','−1.34','64%',100,[25,29]],['Safari 18','−0.31','15%',23,[23,29]],['Mobile web','−0.29','14%',22,[17,29]],['Teams under 3 seats','−0.22','10%',16,[0,29]],['Chrome','−0.09','4%',7,[18,24]],['Invited users','+0.15','+7%',11,[10,16]]];
+const accounts=[
+ {n:'fjord-hq',x:.90,y:.88,r:14,m:'$2,900 a month · 14 seats · stuck 9 days',s:3,w:'Stripe sync failed 6 times: the key lacks read access.',to:'Mia Berg',side:'l',hot:1},
+ {n:'kite.io',x:.72,y:.76,r:11,m:'$2,300 a month · 11 seats · stuck 6 days',s:3,w:'Postgres connection timed out on 4 tries.',to:'Ravi Sen',side:'l',hot:1},
+ {n:'orchard',x:.92,y:.66,r:9,m:'$1,900 a month · 8 seats · stuck 10 days',s:2,w:'Verification email bounced twice.',to:'Lena Frost',side:'l',hot:1},
+ {n:'quanta',x:.67,y:.58,r:8,m:'$1,500 a month · 6 seats · stuck 5 days',s:4,w:'First query failed: no tables selected.',to:'Omar Haddad',side:'l',hot:1},
+ {n:'northbeam',x:.22,y:.76,r:12,m:'$2,100 a month · 12 seats · stuck 2 days',s:2,w:'Invite sent to the wrong domain.',to:'Ana Ruiz',side:'r'},
+ {n:'lumen',x:.24,y:.26,r:7,m:'$420 a month · 4 seats · stuck 3 days',s:3,w:'Stopped on the warehouse form.',to:'Jon Price',side:'r'},
+ {n:'tandem',x:.76,y:.22,r:6,m:'$260 a month · 2 seats · stuck 8 days',s:2,w:'Never opened the verification email.',to:'Sara Lind',side:'r'}];
+let factor=0, acct=0;
+
+const fn=$('#funnel');
+fn.innerHTML=steps.map(([n,v],i)=>{const prev=i?steps[i-1][1]:v,d=i?Math.round((1-v/prev)*100):0,leak=i===1;
+ return `<li><${leak?'button':'div'} class="step${leak?' leak':''}" style="--w:${(v/steps[0][1]*100).toFixed(1)}%" ${leak?'aria-expanded="false" id="leak"':''}><span>${n}</span><span class="n">${v.toLocaleString('en-US')}</span><i></i><span class="drop">${i?(leak?'Biggest leak: ':'')+d+'% lost from the step before':'Start of the funnel'}${leak?'. Open':''}</span></${leak?'button':'div'}></li>`}).join('');
+function setOpen(on){$('#app').classList.toggle('is-open',on);$('#leak').setAttribute('aria-expanded',on);$('#leak .drop').textContent='Biggest leak: 37% lost from the step before. '+(on?'Close':'Open')}
+$('#leak').onclick=()=>setOpen(!$('#app').classList.contains('is-open'));
+
+$('#why').innerHTML=why.map((w,i)=>`<li><button aria-pressed="${i===0}" data-i="${i}" style="--w:${w[3]}%"><span class="ell">${w[0]}</span><span>${w[1]}</span><span>${w[2]}</span><i style="--w:${w[3]}%"></i></button></li>`).join('');
+
+const drawTrend=chart($('#trend'),(svg,W,H)=>{
+  const L=30,T=16,B=26,lo=30,hi=47,n=days.length,step=(W-L)/n,y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  const r=Math.max(1.5,Math.min(3.4,step*.28,(y(lo)-y(lo+1))*.42));
+  const [a,b]=why[factor][4];
+  [30,35,40,45].forEach(v=>svg.append(S('text',{x:0,y:y(v)+4,fill:'#535a66',text:v+'%'})));
+  for(let i=0;i<n;i++){const hit=i>=a&&i<=b, x=L+step*(i+.5);
+    for(let v=lo;v<=days[i];v++)svg.append(S('circle',{cx:x,cy:y(v),r:v===days[i]?r*1.35:r,fill:hit?'#c4122f':'#b6bcc6','fill-opacity':(hit||v===days[i])?1:.45}));}
+  svg.append(S('line',{x1:L,x2:W,y1:y(43.9),y2:y(43.9),stroke:'#14171c','stroke-width':1.5,'stroke-dasharray':'7 5'}),
+    S('text',{x:W,y:y(43.9)-9,'text-anchor':'end',fill:'#14171c','font-weight':600,text:'Previous 30 days, 43.9%'}));
+  [['22 Nov',0],['29 Nov',7],['6 Dec',14],['13 Dec',21],['21 Dec',29]].forEach(([t,i])=>svg.append(S('text',{x:Math.min(W-20,L+step*(i+.5)),y:H-4,'text-anchor':'middle',fill:'#535a66',text:t})));
+});
+$('#why').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;factor=+b.dataset.i;setOpen(factor===0);$$('#why button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTrend()});
+
+const weeks=[['26 Oct','3,104',[58,47,41,36,33,31,30,29]],['2 Nov','3,388',[61,49,43,38,35,34,33]],['9 Nov','3,520',[57,45,39,35,32,31]],['16 Nov','3,291',[63,52,46,41,39]],['23 Nov','2,874',[55,42,37,34]],['30 Nov','3,702',[66,54,48]],['7 Dec','3,948',[68,56]]];
+$('#ret thead').innerHTML='<tr><th>Week</th><th class="num">Users</th>'+[1,2,3,4,5,6,7,8].map(i=>`<th>W${i}</th>`).join('')+'</tr>';
+const shade=v=>v>=55?['#2b313b','#fff']:v>=44?['#5d6572','#fff']:v>=36?['#c3c8d1','#14171c']:['#e6e8ec','#14171c'];
+$('#ret tbody').innerHTML=weeks.map(([d,n,v])=>`<tr><td>${d}</td><td>${n}</td>`+[0,1,2,3,4,5,6,7].map(i=>v[i]?`<td><span style="background:${shade(v[i])[0]};color:${shade(v[i])[1]}">${v[i]}%</span></td>`:'<td></td>').join('')+'</tr>').join('');
+
+const drawMap=chart($('#map'),(svg,W,H)=>{
+  const L=0,T=0,B=20,h=H-B;
+  svg.append(S('rect',{x:W/2,y:T,width:W/2,height:h/2,fill:'#eef0f3'}),
+    S('rect',{x:.5,y:.5,width:W-1,height:h-1,fill:'none',stroke:'#e2e4e9'}),
+    S('line',{x1:W/2,x2:W/2,y1:0,y2:h,stroke:'#e2e4e9'}),S('line',{x1:0,x2:W,y1:h/2,y2:h/2,stroke:'#e2e4e9'}),
+    S('text',{x:8,y:17,fill:'#535a66',text:'Watch'}),S('text',{x:W-8,y:17,'text-anchor':'end',fill:'#14171c','font-weight':700,text:'Reach today'}),
+    S('text',{x:8,y:h-8,fill:'#535a66',text:'Nudge by email'}),S('text',{x:W-8,y:h-8,'text-anchor':'end',fill:'#535a66',text:'Send help article'}),
+    S('text',{x:0,y:H-4,fill:'#535a66',text:'Up: more revenue. Right: stuck longer.'}));
+  accounts.forEach((a,i)=>{const x=a.x*W,y=(1-a.y)*h+4,sel=i===acct;
+    const g=S('g',{class:'acct',tabindex:0,role:'button','aria-label':a.n+', '+a.m,'aria-pressed':sel});
+    g.append(S('circle',{cx:x,cy:y,r:a.r,fill:a.hot?'#c4122f':'#b6bcc6',stroke:sel?'#14171c':'#fff','stroke-width':sel?3:2}),
+      S('text',{x:a.side==='l'?x-a.r-5:x+a.r+5,y:y+4,'text-anchor':a.side==='l'?'end':'start',fill:'#14171c','font-weight':sel?700:400,text:a.n}));
+    const go=()=>{acct=i;setOpen(false);showAcct();label();drawMap();$$('#map .acct')[i].focus()};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+    svg.append(g);});
+});
+function showAcct(){const a=accounts[acct];$('#aName').textContent=a.n;$('#aMeta').textContent=a.m;$('#aWhy').textContent=a.w;$('#aMain').textContent='Email the fix to '+a.to;
+  $('#path').innerHTML=['Signed up','Email verified','Add source','First query'].map((t,i)=>{const s=i+1,c=s<a.s?'done':s===a.s?'now':'todo';return `<div class="${c}"><b>${c==='done'?'✓':c==='now'?'!':''}</b>${t}</div>`}).join('')}
+showAcct();
+act('.save','Report saved');
+// each account keeps its own answer
+let sent=mem.get('sent',{});const mark=(k,v)=>{sent={...sent,[k]:v};mem.set('sent',sent)};
+let off=mem.get('off',false);const setOff=v=>{off=v;mem.set('off',v)};
+function label(){const a=accounts[acct];$('#aMain').textContent=sent[a.n]?'Sent to '+a.to+' · Undo':'Email the fix to '+a.to;$('#aAssign').textContent=sent['a:'+a.n]?'Yours · Undo':'Assign to me'}
+label();
+$('#aMain').onclick=()=>{const k=accounts[acct].n;mark(k,!sent[k]);label()};$('#aAssign').onclick=()=>{const k='a:'+accounts[acct].n;mark(k,!sent[k]);label()};
+const offText=()=>{$('#off').textContent=off?'v4.20 sign-in is off for Safari · Undo':'Turn off v4.20 sign-in for Safari';$('#why button .ell').textContent=off?'Safari 19 · sign-in now off':'Safari 19 · new sign-in screen';$('#offNote').textContent=off?'Safari visitors get the old sign-in screen from now on. Releases shows the change.':'Safari creates an account 44% of the time. Other browsers: 68%.'};
+$('#off').onclick=()=>{setOff(!off);offText()};offText();
+if(params.get('state')==='step')setOpen(true);
+const page=params.get('view')||'overview',IT=[['','Overview','home'],['?view=funnel','Funnel','funnel'],['?view=retention','Retention','loop'],['?view=accounts','Accounts','people','312'],['?view=releases','Releases','tag']];
+const cur=page==='overview'?'':'?view='+page;$('#t').textContent=page==='overview'?'Activation overview':IT.find(i=>i[0]===cur)[1];
+menu(IT,cur,['JP','Jo Park','Product analyst']);
+if(cur){
+  $('main').style.display='none';$('.filters').style.display='none';$('#app').style.gridTemplateRows='54px minmax(0,1fr)';const host=document.createElement('div');$('#app').append(host);
+  const n=v=>v.toLocaleString('en-US');
+  if(page==='funnel'){const saf=[2600,1144,960,470,313];
+    const rows=steps.map(([t,v],i)=>[t,v,saf[i],v-saf[i],i?steps[i-1][1]:0,i?saf[i-1]:0]);
+    listPage(host,{title:'Signup to first query',sub:'Last 7 days, Safari beside every other browser',figs:[['25%','of visitors reach a first query'],['37%','lost at account creation']],head:'Five steps',view:'<div class="pass"><span class="note">Moved on to the next step</span>'+rows.slice(1).map(r=>'<b>'+r[0]+'</b>').join('')+'<span><span class="key"></span>Safari</span>'+rows.slice(1).map(r=>{const p=Math.round(r[2]/r[5]*100);return '<div><i class="s" style="width:'+p*.7+'%"></i>'+p+'%</div>'}).join('')+'<span><span class="key g"></span>Other browsers</span>'+rows.slice(1).map(r=>{const p=Math.round(r[3]/(r[4]-r[5])*100);return '<div><i style="width:'+p*.7+'%"></i>'+p+'%</div>'}).join('')+'</div>',cols:['Step',['Everyone'],['Safari'],['Other browsers'],['Lost here'],'Still here'],rows,pick:1,
+     cell:r=>['<b>'+r[0]+'</b>',n(r[1]),n(r[2]),n(r[3]),r[4]?Math.round((1-r[1]/r[4])*100)+'%':'–',meter(r[1],12480)],
+     side:r=>({h:r[0],p:n(r[1])+' people in 7 days',facts:r[4]?[['Came from the step before',n(r[4])],['Lost, everyone',Math.round((1-r[1]/r[4])*100)+'%'],['Lost, Safari',Math.round((1-r[2]/r[5])*100)+'%'],['Lost, others',Math.round((1-r[3]/(r[4]-r[5]))*100)+'%']]:[['Safari',n(r[2])],['Other browsers',n(r[3])]],note:r[0]==='Created account'?'Safari 19 blocks the pop-up window of the new sign-in screen.':'',btn:'Save this step to the report',done:'Saved',link:r[0]==='Created account'?['See why they leave','?state=step']:null})})}
+  if(page==='retention')listPage(host,{title:'Weekly retention',sub:'Share of new users who come back, by signup week',figs:[['68%','back in week 1, newest group'],['29%','back in week 8']],head:'Seven signup weeks',cols:['Week',['Users'],...[1,2,3,4,5,6,7,8].map(i=>['W'+i])],rows:weeks,pick:5,
+     cell:r=>['<b>'+r[0]+'</b>',r[1],...[0,1,2,3,4,5,6,7].map(i=>r[2][i]?'<span style="display:inline-block;min-width:46px;text-align:center;border-radius:5px;padding:4px 0;background:'+shade(r[2][i])[0]+';color:'+shade(r[2][i])[1]+'">'+r[2][i]+'%</span>':'')],
+     side:r=>({h:'Week of '+r[0],p:r[1]+' new users',facts:[['Back in week 1',r[2][0]+'%'],['Back in week 2',(r[2][1]||'–')+(r[2][1]?'%':'')],['Latest',r[2][r[2].length-1]+'% in week '+r[2].length]],note:r[2][0]>=68?'The best first week in this list.':'',more:weeks.indexOf(r)?['Compare with the week before',(p=>'<table><thead><tr><th></th><th class="num">'+p[0]+'</th><th class="num">'+r[0]+'</th><th class="num">Change</th></tr></thead><tbody>'+r[2].map((v,i)=>'<tr><td>Week '+(i+1)+'</td><td class="num">'+p[2][i]+'%</td><td class="num">'+v+'%</td><td class="num"><b>'+(v-p[2][i]>0?'+':v<p[2][i]?'−':'')+Math.abs(v-p[2][i])+' pt</b></td></tr>').join('')+'</tbody></table>')(weeks[weeks.indexOf(r)-1])]:null})});
+  if(page==='accounts'){const rows=[...accounts.map(a=>{const m=a.m.split(' · ');return[a.n,m[0],m[1],m[2].replace('stuck ',''),['','Sign up','Verify email','Add source','First query'][a.s],a.w,a.to,a.hot]}),['brightly','$890 a month','5 seats','4 days','Add source','Uploaded an empty file.','Nils Berg'],['mosaic','$640 a month','3 seats','3 days','Verify email','Email opened, link not used.','Ida Moe'],['harbor-io','$510 a month','4 seats','2 days','First query','Query timed out once.','Tim Osei']];
+    listPage(host,{title:'312 stuck accounts',sub:'Showing the 10 with the most to lose',figs:[['$38.2k','a month at risk'],['4','to reach today']],filters:[['All 10',()=>true],['Reach today 4',r=>r[7]],['Add source',r=>r[4]==='Add source']],cols:['Account',['Revenue'],['Seats'],['Stuck for'],'Stopped at','Contact'],rows,
+     cell:r=>['<b>'+r[0]+'</b>',r[1].replace(' a month',''),r[2].replace(' seats',''),r[3],tagged(r[4],r[7]),r[6]],side:r=>({h:r[0],p:r[1]+' · '+r[2],facts:[['Stuck for',r[3]],['Stopped at',r[4]],['Contact',r[6]]],note:r[5],btn:'Email the fix to '+r[6],done:'Sent'}),get:r=>sent[r[0]]?'Sent':'',set:(r,v)=>mark(r[0],!!v)})}
+  if(page==='releases')listPage(host,{title:'Five releases in 60 days',sub:'What each release did to activation',figs:[['1','release explains 64% of the fall']],head:'Newest first',cols:['Version','What changed','Out on','Browsers',['Change']],
+     rows:[['v4.20','New sign-in screen','17 Dec','All, breaks on Safari 19','−1.34 pt','Safari 19 blocks its pop-up window. Other browsers did not change.'],['v4.19','Shorter setup form','2 Dec','All','+0.21 pt','One field fewer on the data source step.'],['v4.18','Invite by link','24 Nov','All','+0.15 pt','Invited users skip email verification.'],['v4.17','New query editor','11 Nov','All','0.00 pt','No visible effect on new users.'],['v4.16','Postgres over SSH','30 Oct','All','+0.08 pt','Helps larger teams.']],
+     cell:r=>['<b>'+r[0]+'</b>',r[1],r[2],r[3],r[0]==='v4.20'?'<b style="color:var(--accent)">'+r[4]+'</b>':r[4]],side:r=>({h:r[0],p:r[1],facts:[['Out on',r[2]],['Change',r[4]]],note:r[5],btns:r[0]==='v4.20'?[['Turn it off for Safari','Off for Safari']]:[],link:r[0]==='v4.20'?['See who it stops','?state=step']:null}),get:r=>r[0]==='v4.20'&&off?'Off for Safari':'',set:(r,v)=>setOff(!!v)});
+}
+</script>
+</body>
+</html>

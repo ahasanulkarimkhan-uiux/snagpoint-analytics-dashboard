@@ -1,0 +1,59 @@
+/* Main menu and the simple pages behind it. Every product sets its own colours with --m-* */
+.shell{display:grid;grid-template-columns:var(--m-w,200px) minmax(0,1fr);min-height:100vh}
+.shell>.app{min-width:0}
+.menu{background:var(--m-bg,#fff);color:var(--m-ink,var(--ink));border-right:1px solid var(--m-line,var(--line));height:100vh;min-height:760px;position:sticky;top:0;display:flex;flex-direction:column;padding:0 12px 14px;min-width:0}
+.menu .logo{height:60px;flex:none;padding:0 8px;color:var(--m-logo,inherit);white-space:nowrap}
+.menu nav{display:flex;flex-direction:column;gap:3px;margin-top:10px}
+.menu nav a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:8px;color:var(--m-muted,var(--muted));white-space:nowrap;font-size:13.5px;font-weight:400;border:0}
+.menu nav a svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.menu nav a em{margin-left:auto;font-style:normal;font-size:12px}
+.menu nav a[aria-current]{background:var(--m-on,var(--accent));color:var(--m-on-ink,#fff);font-weight:600}
+.menu .foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--m-line,var(--line));line-height:1.3;white-space:nowrap}
+.menu .foot small{display:block;font-size:12px;color:var(--m-muted,var(--muted))}
+.menu .foot .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--m-av,var(--fill));color:var(--m-av-ink,var(--ink))}
+.menu{--focus:var(--m-focus,var(--m-ink,var(--ink)))}
+/* list page: figures, a table with working filters, and the picked row */
+.lp{display:grid;grid-template-columns:minmax(0,1fr) var(--lp-side,336px);grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0;flex:1;padding:var(--lp-pad,16px 20px 18px)}
+.lp-top{grid-column:1/-1;display:flex;align-items:flex-end;gap:44px;white-space:nowrap}
+.lp-top h1{font-size:24px;font-weight:700;margin-right:auto;line-height:1.2}.lp-top h1 small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:3px}
+.lp-top div{line-height:1.25}.lp-top div b{display:block;font-size:21px;font-weight:700}.lp-top div span{font-size:12px;color:var(--muted)}
+.lp-box{background:var(--panel);border-radius:10px;border:1px solid var(--lp-edge,transparent);min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-self:start;max-height:100%}
+.lp-view{grid-column:1/-1;background:var(--panel);border:1px solid var(--lp-edge,transparent);border-radius:10px;padding:18px 22px}
+.lp:has(.lp-view){grid-template-rows:auto auto minmax(0,1fr)}
+.lp-head{display:flex;align-items:center;gap:12px;padding:12px 18px;flex:none}
+.lp-head .seg{margin-left:0}
+.lp-head input{margin-left:auto;width:210px;background:var(--fill);border:0;border-radius:8px;padding:7px 12px;font-size:12.5px;color:var(--ink)}
+.lp-head input::placeholder{color:var(--muted);opacity:1}
+.lp-scroll{flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden}
+.lp-box table{table-layout:auto}
+.lp-scroll thead th{position:sticky;top:0;background:var(--panel);z-index:1;box-shadow:inset 0 1px 0 var(--line),inset 0 -1px 0 var(--line)}
+.lp-box th,.lp-box td{padding:0 10px;white-space:nowrap;border-top:1px solid var(--line)}
+.lp-box th{height:32px}.lp-box td{height:var(--rh,50px);font-size:13px;line-height:1.3}
+.lp-box tr>*:first-child{padding-left:18px}.lp-box tr>*:last-child{padding-right:18px}
+.lp-box td small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.lp-box tbody tr{cursor:pointer}.lp-box tbody tr[aria-selected="true"]{background:var(--lp-pick,var(--fill))}
+.lp-box .meter{display:block;width:120px;height:7px;border-radius:4px;background:var(--fill);overflow:hidden}.lp-box .meter i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.lp-box tr[aria-selected="true"] .meter{background:var(--panel)}
+.lp-tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;background:var(--fill)}.lp-tag.on{background:var(--lp-tag,var(--accent));color:var(--lp-tag-ink,#fff);font-weight:600}
+tr[aria-selected="true"] .lp-tag:not(.on){background:var(--panel)}
+.lp-none{padding:22px 18px;color:var(--muted)}
+.lp-side{padding:18px 20px;gap:12px}
+.lp-side h2{font-size:19px;font-weight:700}.lp-side h2+p{color:var(--muted);font-size:12.5px;margin-top:3px}
+.lp-side dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0}.lp-side dt{padding-right:14px!important}.lp-side dt,.lp-side dd{padding:9px 0;border-top:1px solid var(--line)}.lp-side dt{color:var(--muted)}.lp-side dd{text-align:right;font-weight:600}
+.lp-side>p{line-height:1.5}
+.lp-side{overflow-y:auto}
+.lp-acts{margin-top:2px;display:flex;flex-direction:column;gap:8px;padding-top:4px}
+.lp-more{border-top:1px solid var(--line);padding-top:8px}
+.lp-more table td,.lp-more table th{height:28px;padding:0 8px 0 0;font-size:12.5px}.lp-more tr>*:first-child{padding-left:0}.lp-more tr>*:last-child{padding-right:0}
+.lp-side button,.lp-acts a{border-radius:8px;padding:10px 14px;font-weight:600;text-align:center;background:var(--lp-btn,var(--accent));color:var(--lp-btn-ink,#fff)}
+.lp-side .lp-acts .alt{background:var(--fill);color:var(--ink)}
+.lp-box td:first-child>.lp-tag{margin-left:8px}
+.lp-who{display:flex;align-items:center;gap:10px}.lp-who img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+@media (min-width:1181px) and (max-height:920px){.lp-side{padding:14px 18px}.lp-side dt,.lp-side dd{padding:7px 0}.lp-head{padding:9px 18px}}
+@media (min-width:1181px) and (max-width:1340px){.lp{--lp-side:258px}.lp-head input{width:120px}.lp-box th,.lp-box td{padding:0 7px}.lp-top{gap:28px}}
+@media (min-width:1181px) and (max-width:1250px){.lp{--lp-side:232px}.lp-box th,.lp-box td{padding:0 5px}}
+@media (max-width:1180px){
+ .shell{grid-template-columns:minmax(0,1fr);min-height:0}
+ .menu{height:auto;min-height:0;position:static;border-right:0;border-bottom:1px solid var(--m-line,var(--line));padding:0 12px 10px}.menu .logo{height:52px}.menu nav{flex-direction:row;flex-wrap:wrap;margin-top:0}.menu .foot{display:none}
+ .lp{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.lp-top{flex-wrap:wrap;gap:14px 30px}.lp-top h1{width:100%}.lp-head{flex-wrap:wrap}.lp-head input{margin-left:0;width:100%}
+}
